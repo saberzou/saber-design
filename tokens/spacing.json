@@ -1,0 +1,49 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$metadata": {
+    "name": "Saber Design — Spacing Tokens",
+    "version": "1.0.0",
+    "description": "4px base grid. Every value is a multiple of 4."
+  },
+
+  "spacing": {
+    "0":   { "$value": "0px",   "$type": "dimension", "$description": "No spacing" },
+    "1":   { "$value": "4px",   "$type": "dimension", "$description": "Micro — icon gaps, tight inline elements" },
+    "2":   { "$value": "8px",   "$type": "dimension", "$description": "XS — compact padding, list item gaps" },
+    "3":   { "$value": "12px",  "$type": "dimension", "$description": "SM — input padding, tight card padding" },
+    "4":   { "$value": "16px",  "$type": "dimension", "$description": "MD — standard padding, form field spacing" },
+    "5":   { "$value": "20px",  "$type": "dimension", "$description": "Between SM and LG" },
+    "6":   { "$value": "24px",  "$type": "dimension", "$description": "LG — card padding, grid gutters" },
+    "8":   { "$value": "32px",  "$type": "dimension", "$description": "XL — section sub-spacing, large component padding" },
+    "10":  { "$value": "40px",  "$type": "dimension", "$description": "2XL — breathing room between groups" },
+    "12":  { "$value": "48px",  "$type": "dimension", "$description": "3XL — section spacing on desktop" },
+    "16":  { "$value": "64px",  "$type": "dimension", "$description": "4XL — between major page sections" },
+    "20":  { "$value": "80px",  "$type": "dimension", "$description": "5XL — hero padding" },
+    "24":  { "$value": "96px",  "$type": "dimension", "$description": "6XL — page vertical rhythm, very large gaps" },
+    "32":  { "$value": "128px", "$type": "dimension", "$description": "7XL — max section top/bottom padding" }
+  },
+
+  "layout": {
+    "container-max":      { "$value": "1200px", "$type": "dimension", "$description": "Max content width" },
+    "container-wide":     { "$value": "1440px", "$type": "dimension", "$description": "Wide layout max" },
+    "container-narrow":   { "$value": "720px",  "$type": "dimension", "$description": "Reading width / prose" },
+    "sidebar-width":      { "$value": "240px",  "$type": "dimension" },
+    "sidebar-width-sm":   { "$value": "200px",  "$type": "dimension" },
+    "navbar-height":      { "$value": "56px",   "$type": "dimension" },
+    "grid-columns":       { "$value": "12",     "$type": "other" },
+    "grid-gutter":        { "$value": "24px",   "$type": "dimension" },
+    "grid-gutter-mobile": { "$value": "16px",   "$type": "dimension" }
+  },
+
+  "component": {
+    "btn-height-sm":   { "$value": "32px", "$type": "dimension" },
+    "btn-height-md":   { "$value": "40px", "$type": "dimension" },
+    "btn-height-lg":   { "$value": "48px", "$type": "dimension" },
+    "input-height-sm": { "$value": "32px", "$type": "dimension" },
+    "input-height-md": { "$value": "40px", "$type": "dimension" },
+    "input-height-lg": { "$value": "48px", "$type": "dimension" },
+    "icon-sm":         { "$value": "16px", "$type": "dimension" },
+    "icon-md":         { "$value": "20px", "$type": "dimension" },
+    "icon-lg":         { "$value": "24px", "$type": "dimension" }
+  }
+}

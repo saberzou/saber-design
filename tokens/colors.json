@@ -1,0 +1,121 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$metadata": {
+    "name": "Saber Design — Color Tokens",
+    "version": "1.0.0"
+  },
+
+  "primitive": {
+    "black": { "$value": "#000000", "$type": "color" },
+    "white": { "$value": "#ffffff", "$type": "color" },
+
+    "gray": {
+      "50":  { "$value": "#fafaf9", "$type": "color" },
+      "100": { "$value": "#f6f5f4", "$type": "color" },
+      "200": { "$value": "#eae9e7", "$type": "color" },
+      "300": { "$value": "#d6d4d1", "$type": "color" },
+      "400": { "$value": "#b9b5b0", "$type": "color" },
+      "500": { "$value": "#a39e98", "$type": "color" },
+      "600": { "$value": "#807b75", "$type": "color" },
+      "700": { "$value": "#5a5650", "$type": "color" },
+      "800": { "$value": "#31302e", "$type": "color" },
+      "900": { "$value": "#1a1917", "$type": "color" },
+      "950": { "$value": "#0d0c0b", "$type": "color" }
+    },
+
+    "blue": {
+      "50":  { "$value": "#eff6ff", "$type": "color" },
+      "100": { "$value": "#dbeafe", "$type": "color" },
+      "200": { "$value": "#bfdbfe", "$type": "color" },
+      "300": { "$value": "#93c5fd", "$type": "color" },
+      "400": { "$value": "#60a5fa", "$type": "color" },
+      "500": { "$value": "#097fe8", "$type": "color" },
+      "600": { "$value": "#0769c4", "$type": "color" },
+      "700": { "$value": "#0555a0", "$type": "color" },
+      "800": { "$value": "#044080", "$type": "color" },
+      "900": { "$value": "#022d5a", "$type": "color" }
+    },
+
+    "red": {
+      "500": { "$value": "#f64932", "$type": "color" },
+      "600": { "$value": "#d93e2a", "$type": "color" },
+      "100": { "$value": "#fde8e6", "$type": "color" }
+    },
+
+    "orange": {
+      "500": { "$value": "#ff6d00", "$type": "color" },
+      "600": { "$value": "#e06200", "$type": "color" },
+      "100": { "$value": "#fff0e0", "$type": "color" }
+    }
+  },
+
+  "semantic": {
+    "light": {
+      "text": {
+        "primary":   { "$value": "#000000", "$type": "color", "$description": "Main body text" },
+        "secondary": { "$value": "#31302e", "$type": "color", "$description": "Supporting text, labels" },
+        "tertiary":  { "$value": "#a39e98", "$type": "color", "$description": "Placeholders, disabled, captions" },
+        "inverse":   { "$value": "#ffffff", "$type": "color", "$description": "Text on dark surfaces" },
+        "accent":    { "$value": "#097fe8", "$type": "color", "$description": "Links, interactive text" }
+      },
+      "bg": {
+        "primary":   { "$value": "#ffffff", "$type": "color", "$description": "Page background" },
+        "secondary": { "$value": "#f6f5f4", "$type": "color", "$description": "Sidebar, card backgrounds" },
+        "tertiary":  { "$value": "#eae9e7", "$type": "color", "$description": "Hover states, wells" },
+        "overlay":   { "$value": "rgba(0,0,0,0.48)", "$type": "color", "$description": "Modal overlays" }
+      },
+      "border": {
+        "default": { "$value": "#eae9e7", "$type": "color" },
+        "strong":  { "$value": "#d6d4d1", "$type": "color" },
+        "focus":   { "$value": "#097fe8", "$type": "color" }
+      },
+      "accent": {
+        "default": { "$value": "#097fe8", "$type": "color" },
+        "hover":   { "$value": "#0769c4", "$type": "color" },
+        "subtle":  { "$value": "#eff6ff", "$type": "color" }
+      },
+      "status": {
+        "error":          { "$value": "#f64932", "$type": "color" },
+        "error-subtle":   { "$value": "#fde8e6", "$type": "color" },
+        "warning":        { "$value": "#ff6d00", "$type": "color" },
+        "warning-subtle": { "$value": "#fff0e0", "$type": "color" },
+        "success":        { "$value": "#1a8a4a", "$type": "color" },
+        "success-subtle": { "$value": "#e6f4ec", "$type": "color" }
+      }
+    },
+
+    "dark": {
+      "text": {
+        "primary":   { "$value": "#f6f5f4", "$type": "color" },
+        "secondary": { "$value": "#b9b5b0", "$type": "color" },
+        "tertiary":  { "$value": "#5a5650", "$type": "color" },
+        "inverse":   { "$value": "#000000", "$type": "color" },
+        "accent":    { "$value": "#60a5fa", "$type": "color" }
+      },
+      "bg": {
+        "primary":   { "$value": "#0d0c0b", "$type": "color" },
+        "secondary": { "$value": "#1a1917", "$type": "color" },
+        "tertiary":  { "$value": "#31302e", "$type": "color" },
+        "overlay":   { "$value": "rgba(0,0,0,0.64)", "$type": "color" }
+      },
+      "border": {
+        "default": { "$value": "#31302e", "$type": "color" },
+        "strong":  { "$value": "#5a5650", "$type": "color" },
+        "focus":   { "$value": "#60a5fa", "$type": "color" }
+      },
+      "accent": {
+        "default": { "$value": "#60a5fa", "$type": "color" },
+        "hover":   { "$value": "#93c5fd", "$type": "color" },
+        "subtle":  { "$value": "#022d5a", "$type": "color" }
+      },
+      "status": {
+        "error":          { "$value": "#f87060", "$type": "color" },
+        "error-subtle":   { "$value": "#2d1512", "$type": "color" },
+        "warning":        { "$value": "#ff8c33", "$type": "color" },
+        "warning-subtle": { "$value": "#2d1a00", "$type": "color" },
+        "success":        { "$value": "#34c46a", "$type": "color" },
+        "success-subtle": { "$value": "#0d2b18", "$type": "color" }
+      }
+    }
+  }
+}

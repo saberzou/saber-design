@@ -1,0 +1,269 @@
+/*
+ * Saber Design System — CSS Custom Properties
+ * All design tokens expressed as CSS variables.
+ * Apply [data-theme="dark"] to <html> or any container for dark mode.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─────────────────────────────────────────
+   LIGHT MODE (default)
+───────────────────────────────────────── */
+:root {
+  color-scheme: light;
+
+  /* ── Primitive grays ── */
+  --gray-50:  #fafaf9;
+  --gray-100: #f6f5f4;
+  --gray-200: #eae9e7;
+  --gray-300: #d6d4d1;
+  --gray-400: #b9b5b0;
+  --gray-500: #a39e98;
+  --gray-600: #807b75;
+  --gray-700: #5a5650;
+  --gray-800: #31302e;
+  --gray-900: #1a1917;
+  --gray-950: #0d0c0b;
+
+  /* ── Primitive accent ── */
+  --blue-50:  #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #097fe8;
+  --blue-600: #0769c4;
+  --blue-700: #0555a0;
+  --blue-800: #044080;
+  --blue-900: #022d5a;
+
+  /* ── Text ── */
+  --text-primary:   #000000;
+  --text-secondary: #31302e;
+  --text-tertiary:  #a39e98;
+  --text-inverse:   #ffffff;
+  --text-accent:    #097fe8;
+  --text-error:     #f64932;
+  --text-warning:   #ff6d00;
+  --text-success:   #1a8a4a;
+
+  /* ── Backgrounds ── */
+  --bg-primary:   #ffffff;
+  --bg-secondary: #f6f5f4;
+  --bg-tertiary:  #eae9e7;
+  --bg-overlay:   rgba(0, 0, 0, 0.48);
+
+  /* ── Borders ── */
+  --border-default: #eae9e7;
+  --border-strong:  #d6d4d1;
+  --border-focus:   #097fe8;
+
+  /* ── Accent ── */
+  --accent:          #097fe8;
+  --accent-hover:    #0769c4;
+  --accent-subtle:   #eff6ff;
+  --accent-contrast: #ffffff;
+
+  /* ── Status ── */
+  --error:           #f64932;
+  --error-subtle:    #fde8e6;
+  --warning:         #ff6d00;
+  --warning-subtle:  #fff0e0;
+  --success:         #1a8a4a;
+  --success-subtle:  #e6f4ec;
+
+  /* ── Typography ── */
+  --font-display:  'Archivo Black', 'Arial Black', sans-serif;
+  --font-sans:     'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:     'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  --font-size-xs:   12px;
+  --font-size-sm:   14px;
+  --font-size-base: 16px;
+  --font-size-lg:   18px;
+  --font-size-xl:   20px;
+  --font-size-2xl:  28px;
+  --font-size-3xl:  36px;
+  --font-size-4xl:  48px;
+
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+  --font-weight-black:    900;
+
+  --line-height-tight:  1.2;
+  --line-height-snug:   1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed:1.6;
+
+  --tracking-tight:  -0.5px;
+  --tracking-snug:   -0.3px;
+  --tracking-normal:  0px;
+  --tracking-wide:    0.1px;
+  --tracking-wider:   0.2px;
+
+  /* ── Spacing ── */
+  --space-0:  0px;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ── Border radius ── */
+  --radius-none: 0px;
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-none: none;
+  --shadow-xs:   0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-sm:   0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md:   0 4px 12px rgba(0, 0, 0, 0.10), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-lg:   0 8px 24px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.08);
+  --shadow-xl:   0 16px 48px rgba(0, 0, 0, 0.16), 0 8px 16px rgba(0, 0, 0, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(9, 127, 232, 0.30);
+  --shadow-focus-error: 0 0 0 3px rgba(246, 73, 50, 0.25);
+  --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  /* ── Layout ── */
+  --container-max:    1200px;
+  --container-wide:   1440px;
+  --container-narrow: 720px;
+  --sidebar-width:    240px;
+  --navbar-height:    56px;
+  --grid-gutter:      24px;
+
+  /* ── Motion ── */
+  --duration-instant: 0ms;
+  --duration-fast:    100ms;
+  --duration-normal:  200ms;
+  --duration-slow:    350ms;
+  --duration-glacial: 500ms;
+  --ease-default:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:          cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:         cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring:      cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-default: var(--duration-normal) var(--ease-out);
+
+  /* ── Z-index ── */
+  --z-base:    0;
+  --z-above:   1;
+  --z-sticky:  100;
+  --z-nav:     200;
+  --z-overlay: 400;
+  --z-modal:   500;
+  --z-toast:   600;
+  --z-tooltip: 700;
+}
+
+
+/* ─────────────────────────────────────────
+   DARK MODE
+   Dark is a separate tuned palette —
+   not an inversion of light.
+───────────────────────────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ── Text ── */
+  --text-primary:   #f6f5f4;
+  --text-secondary: #b9b5b0;
+  --text-tertiary:  #5a5650;
+  --text-inverse:   #000000;
+  --text-accent:    #60a5fa;
+  --text-error:     #f87060;
+  --text-warning:   #ff8c33;
+  --text-success:   #34c46a;
+
+  /* ── Backgrounds ── */
+  --bg-primary:   #0d0c0b;
+  --bg-secondary: #1a1917;
+  --bg-tertiary:  #31302e;
+  --bg-overlay:   rgba(0, 0, 0, 0.64);
+
+  /* ── Borders ── */
+  --border-default: #31302e;
+  --border-strong:  #5a5650;
+  --border-focus:   #60a5fa;
+
+  /* ── Accent ── */
+  --accent:          #60a5fa;
+  --accent-hover:    #93c5fd;
+  --accent-subtle:   #022d5a;
+  --accent-contrast: #000000;
+
+  /* ── Status ── */
+  --error:           #f87060;
+  --error-subtle:    #2d1512;
+  --warning:         #ff8c33;
+  --warning-subtle:  #2d1a00;
+  --success:         #34c46a;
+  --success-subtle:  #0d2b18;
+
+  /* ── Shadows (heavier in dark) ── */
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --shadow-md:  0 4px 12px rgba(0, 0, 0, 0.40), 0 2px 4px rgba(0, 0, 0, 0.25);
+  --shadow-lg:  0 8px 24px rgba(0, 0, 0, 0.50), 0 4px 8px rgba(0, 0, 0, 0.30);
+  --shadow-xl:  0 16px 48px rgba(0, 0, 0, 0.60), 0 8px 16px rgba(0, 0, 0, 0.35);
+  --shadow-focus: 0 0 0 3px rgba(96, 165, 250, 0.35);
+}
+
+
+/* ─────────────────────────────────────────
+   SYSTEM DARK MODE (auto)
+───────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --text-primary:   #f6f5f4;
+    --text-secondary: #b9b5b0;
+    --text-tertiary:  #5a5650;
+    --text-inverse:   #000000;
+    --text-accent:    #60a5fa;
+    --text-error:     #f87060;
+    --text-warning:   #ff8c33;
+    --text-success:   #34c46a;
+
+    --bg-primary:   #0d0c0b;
+    --bg-secondary: #1a1917;
+    --bg-tertiary:  #31302e;
+    --bg-overlay:   rgba(0, 0, 0, 0.64);
+
+    --border-default: #31302e;
+    --border-strong:  #5a5650;
+    --border-focus:   #60a5fa;
+
+    --accent:          #60a5fa;
+    --accent-hover:    #93c5fd;
+    --accent-subtle:   #022d5a;
+    --accent-contrast: #000000;
+
+    --error:           #f87060;
+    --error-subtle:    #2d1512;
+    --warning:         #ff8c33;
+    --warning-subtle:  #2d1a00;
+    --success:         #34c46a;
+    --success-subtle:  #0d2b18;
+
+    --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
+    --shadow-md:  0 4px 12px rgba(0, 0, 0, 0.40), 0 2px 4px rgba(0, 0, 0, 0.25);
+    --shadow-lg:  0 8px 24px rgba(0, 0, 0, 0.50), 0 4px 8px rgba(0, 0, 0, 0.30);
+    --shadow-xl:  0 16px 48px rgba(0, 0, 0, 0.60), 0 8px 16px rgba(0, 0, 0, 0.35);
+    --shadow-focus: 0 0 0 3px rgba(96, 165, 250, 0.35);
+  }
+}

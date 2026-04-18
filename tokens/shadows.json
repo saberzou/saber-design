@@ -1,0 +1,87 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$metadata": {
+    "name": "Saber Design — Shadow Tokens",
+    "version": "1.0.0",
+    "description": "Shadows convey elevation. Use instead of borders where possible."
+  },
+
+  "shadow": {
+    "none": {
+      "$value": "none",
+      "$type": "shadow",
+      "$description": "No elevation"
+    },
+
+    "xs": {
+      "$value": "0 1px 2px rgba(0, 0, 0, 0.06)",
+      "$type": "shadow",
+      "$description": "Hairline lift — inline elements, subtle separations"
+    },
+
+    "sm": {
+      "$value": "0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04)",
+      "$type": "shadow",
+      "$description": "Cards, list items on hover — subtle depth"
+    },
+
+    "md": {
+      "$value": "0 4px 12px rgba(0, 0, 0, 0.10), 0 2px 4px rgba(0, 0, 0, 0.06)",
+      "$type": "shadow",
+      "$description": "Elevated cards, popovers, sticky elements"
+    },
+
+    "lg": {
+      "$value": "0 8px 24px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.08)",
+      "$type": "shadow",
+      "$description": "Modals, dropdowns, command palettes"
+    },
+
+    "xl": {
+      "$value": "0 16px 48px rgba(0, 0, 0, 0.16), 0 8px 16px rgba(0, 0, 0, 0.08)",
+      "$type": "shadow",
+      "$description": "Full-screen panels, drawer sheets"
+    },
+
+    "focus": {
+      "$value": "0 0 0 3px rgba(9, 127, 232, 0.30)",
+      "$type": "shadow",
+      "$description": "Keyboard focus ring — always visible, accessibility-grade"
+    },
+
+    "focus-error": {
+      "$value": "0 0 0 3px rgba(246, 73, 50, 0.25)",
+      "$type": "shadow",
+      "$description": "Error state focus ring"
+    },
+
+    "inset": {
+      "$value": "inset 0 1px 3px rgba(0, 0, 0, 0.08)",
+      "$type": "shadow",
+      "$description": "Input wells, pressed states"
+    }
+  },
+
+  "dark": {
+    "sm": {
+      "$value": "0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20)",
+      "$type": "shadow"
+    },
+    "md": {
+      "$value": "0 4px 12px rgba(0, 0, 0, 0.40), 0 2px 4px rgba(0, 0, 0, 0.25)",
+      "$type": "shadow"
+    },
+    "lg": {
+      "$value": "0 8px 24px rgba(0, 0, 0, 0.50), 0 4px 8px rgba(0, 0, 0, 0.30)",
+      "$type": "shadow"
+    },
+    "xl": {
+      "$value": "0 16px 48px rgba(0, 0, 0, 0.60), 0 8px 16px rgba(0, 0, 0, 0.35)",
+      "$type": "shadow"
+    },
+    "focus": {
+      "$value": "0 0 0 3px rgba(96, 165, 250, 0.35)",
+      "$type": "shadow"
+    }
+  }
+}

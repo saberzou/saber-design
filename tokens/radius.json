@@ -1,0 +1,18 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$metadata": {
+    "name": "Saber Design — Border Radius Tokens",
+    "version": "1.0.0"
+  },
+
+  "radius": {
+    "none": { "$value": "0px",    "$type": "dimension", "$description": "Square corners — data tables, code blocks" },
+    "xs":   { "$value": "4px",    "$type": "dimension", "$description": "Tags, badges, chips" },
+    "sm":   { "$value": "6px",    "$type": "dimension", "$description": "Inputs, small buttons" },
+    "md":   { "$value": "8px",    "$type": "dimension", "$description": "Cards, buttons (default)" },
+    "lg":   { "$value": "12px",   "$type": "dimension", "$description": "Modals, panels, large cards" },
+    "xl":   { "$value": "16px",   "$type": "dimension", "$description": "Sheets, floating panels" },
+    "2xl":  { "$value": "24px",   "$type": "dimension", "$description": "Large surface radius" },
+    "full": { "$value": "9999px", "$type": "dimension", "$description": "Pills, avatars, toggles" }
+  }
+}

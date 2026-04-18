@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saber Design System — Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ─────────────────────────────────────────
+       CSS VARIABLES
+    ───────────────────────────────────────── */
+    :root {
+      color-scheme: light;
+
+      /* Primitive grays */
+      --gray-50:  #fafaf9;
+      --gray-100: #f6f5f4;
+      --gray-200: #eae9e7;
+      --gray-300: #d6d4d1;
+      --gray-400: #b9b5b0;
+      --gray-500: #a39e98;
+      --gray-600: #807b75;
+      --gray-700: #5a5650;
+      --gray-800: #31302e;
+      --gray-900: #1a1917;
+      --gray-950: #0d0c0b;
+
+      /* Text */
+      --text-primary:   #000000;
+      --text-secondary: #31302e;
+      --text-tertiary:  #a39e98;
+      --text-inverse:   #ffffff;
+      --text-accent:    #097fe8;
+      --text-error:     #f64932;
+      --text-warning:   #ff6d00;
+      --text-success:   #1a8a4a;
+
+      /* Backgrounds */
+      --bg-primary:   #ffffff;
+      --bg-secondary: #f6f5f4;
+      --bg-tertiary:  #eae9e7;
+
+      /* Borders */
+      --border-default: #eae9e7;
+      --border-strong:  #d6d4d1;
+      --border-focus:   #097fe8;
+
+      /* Accent */
+      --accent:          #097fe8;
+      --accent-hover:    #0769c4;
+      --accent-subtle:   #eff6ff;
+      --accent-contrast: #ffffff;
+
+      /* Status */
+      --error:   #f64932;
+      --warning: #ff6d00;
+      --success: #1a8a4a;
+
+      /* Typography */
+      --font-display: 'Archivo Black', 'Arial Black', sans-serif;
+      --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+      /* Spacing */
+      --space-0:  0px;
+      --space-1:  4px;
+      --space-2:  8px;
+      --space-3:  12px;
+      --space-4:  16px;
+      --space-6:  24px;
+      --space-8:  32px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --space-24: 96px;
+
+      /* Radius */
+      --radius-xs:   4px;
+      --radius-sm:   6px;
+      --radius-md:   8px;
+      --radius-lg:   12px;
+      --radius-xl:   16px;
+      --radius-full: 9999px;
+
+      /* Shadows */
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 1px 4px rgba(0,0,0,0.04);
+      --shadow-md: 0 2px 8px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.08), 0 16px 48px rgba(0,0,0,0.06);
+
+      /* Motion */
+      --duration-normal: 200ms;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      --text-primary:   #ffffffeb;
+      --text-secondary: #ffffff99;
+      --text-tertiary:  #ffffff52;
+      --text-inverse:   #000000;
+      --text-accent:    #4da3f0;
+      --text-error:     #f87171;
+      --text-warning:   #fbbf24;
+      --text-success:   #4ade80;
+
+      --bg-primary:   #191919;
+      --bg-secondary: #222222;
+      --bg-tertiary:  #2a2a2a;
+
+      --border-default: #333333;
+      --border-strong:  #444444;
+      --border-focus:   #4da3f0;
+
+      --accent:          #4da3f0;
+      --accent-hover:    #62aef0;
+      --accent-subtle:   #1a3a5c;
+      --accent-contrast: #000000;
+
+      --error:   #f87171;
+      --warning: #fbbf24;
+      --success: #4ade80;
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.20), 0 1px 4px rgba(0,0,0,0.15);
+      --shadow-md: 0 2px 8px rgba(0,0,0,0.25), 0 4px 16px rgba(0,0,0,0.15);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.35), 0 16px 48px rgba(0,0,0,0.20);
+    }
+
+    /* ─────────────────────────────────────────
+       BASE
+    ───────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      transition: background-color var(--duration-normal) var(--ease-out),
+                  color var(--duration-normal) var(--ease-out);
+    }
+
+    /* ─────────────────────────────────────────
+       LAYOUT
+    ───────────────────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-6);
+    }
+
+    header {
+      padding: var(--space-12) 0;
+      border-bottom: 1px solid var(--border-default);
+      margin-bottom: var(--space-12);
+    }
+
+    section {
+      margin-bottom: var(--space-16);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 0 0 var(--space-6) 0;
+      letter-spacing: -0.2px;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      margin-bottom: var(--space-8);
+      font-size: 14px;
+    }
+
+    /* ─────────────────────────────────────────
+       DARK MODE TOGGLE
+    ───────────────────────────────────────── */
+    .theme-toggle {
+      position: fixed;
+      top: var(--space-6);
+      right: var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-full);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--duration-normal) var(--ease-out);
+      z-index: 100;
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .theme-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ─────────────────────────────────────────
+       TYPOGRAPHY
+    ───────────────────────────────────────── */
+    .text-display {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin: 0;
+    }
+
+    .text-h1 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+      margin: 0;
+    }
+
+    .text-h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.2px;
+    }
+
+    .text-h3 {
+      font-family: var(--font-sans);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .text-h4 {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .text-body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .text-body-sm {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .text-label {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: 0.1px;
+      color: var(--text-secondary);
+    }
+
+    .text-caption {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text-tertiary);
+    }
+
+    .text-code {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    /* ─────────────────────────────────────────
+       COLOR SWATCHES
+    ───────────────────────────────────────── */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
+    }
+
+    .swatch {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-default);
+      transition: transform var(--duration-normal) var(--ease-out);
+    }
+
+    .swatch:hover {
+      transform: translateY(-2px);
+    }
+
+    .swatch-color {
+      height: 80px;
+      display: flex;
+      align-items: flex-end;
+      padding: var(--space-2);
+    }
+
+    .swatch-info {
+      padding: var(--space-3);
+      background: var(--bg-primary);
+    }
+
+    .swatch-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 var(--space-1) 0;
+    }
+
+    .swatch-value {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin: 0;
+    }
+
+    /* ─────────────────────────────────────────
+       TYPE SCALE
+    ───────────────────────────────────────── */
+    .type-item {
+      padding: var(--space-6) 0;
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-6);
+    }
+
+    .type-sample {
+      flex: 1;
+    }
+
+    .type-meta {
+      text-align: right;
+      min-width: 180px;
+    }
+
+    .type-meta span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* ─────────────────────────────────────────
+       SPACING VISUALIZATION
+    ───────────────────────────────────────── */
+    .spacing-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .spacing-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .spacing-visual {
+      background: var(--accent);
+      border-radius: var(--radius-xs);
+      flex-shrink: 0;
+    }
+
+    .spacing-info {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .spacing-info strong {
+      color: var(--text-primary);
+      margin-right: var(--space-2);
+    }
+
+    /* ─────────────────────────────────────────
+       RADIUS EXAMPLES
+    ───────────────────────────────────────── */
+    .radius-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .radius-item {
+      text-align: center;
+    }
+
+    .radius-box {
+      width: 80px;
+      height: 80px;
+      background: var(--accent-subtle);
+      border: 2px solid var(--accent);
+      margin: 0 auto var(--space-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .radius-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .radius-value {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    /* ─────────────────────────────────────────
+       SHADOW EXAMPLES
+    ───────────────────────────────────────── */
+    .shadow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .shadow-box {
+      height: 100px;
+      background: var(--bg-primary);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-default);
+    }
+
+    .shadow-box.shadow-sm-example { box-shadow: var(--shadow-sm); }
+    .shadow-box.shadow-md-example { box-shadow: var(--shadow-md); }
+    .shadow-box.shadow-lg-example { box-shadow: var(--shadow-lg); }
+
+    /* ─────────────────────────────────────────
+       BUTTONS
+    ───────────────────────────────────────── */
+    .btn-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      height: 40px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      text-decoration: none;
+      transition: all var(--duration-normal) var(--ease-out);
+      user-select: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-ghost:hover {
+      background: var(--accent-subtle);
+    }
+
+    .btn-sm { height: 32px; padding: 0 var(--space-3); font-size: 12px; border-radius: var(--radius-sm); }
+    .btn-lg { height: 48px; padding: 0 var(--space-6); font-size: 16px; border-radius: var(--radius-lg); }
+
+    /* ─────────────────────────────────────────
+       CARDS
+    ───────────────────────────────────────── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .card {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-default);
+    }
+
+    .card-elevated {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-flat {
+      background: var(--bg-secondary);
+      box-shadow: none;
+    }
+
+    .card h3 {
+      margin: 0 0 var(--space-2) 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ─────────────────────────────────────────
+       INPUTS
+    ───────────────────────────────────────── */
+    .input-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      max-width: 400px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .input-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .input {
+      height: 40px;
+      padding: 0 var(--space-3);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      color: var(--text-primary);
+      outline: none;
+      transition: all var(--duration-normal) var(--ease-out);
+    }
+
+    .input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(9, 127, 232, 0.15);
+    }
+
+    .input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    /* ─────────────────────────────────────────
+       STATUS BADGES
+    ───────────────────────────────────────── */
+    .badge-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .badge-default {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+    }
+
+    .badge-accent {
+      background: var(--accent-subtle);
+      color: var(--accent);
+    }
+
+    .badge-error {
+      background: rgba(246, 73, 50, 0.1);
+      color: var(--error);
+    }
+
+    .badge-success {
+      background: rgba(26, 138, 74, 0.1);
+      color: var(--success);
+    }
+
+    /* ─────────────────────────────────────────
+       DIVIDER
+    ───────────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border-default);
+      margin: var(--space-8) 0;
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .container {
+        padding: var(--space-4);
+      }
+
+      .text-display {
+        font-size: 36px;
+      }
+
+      .text-h1 {
+        font-size: 28px;
+      }
+
+      .section-title {
+        font-size: 22px;
+      }
+
+      .type-item {
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+
+      .type-meta {
+        text-align: left;
+      }
+
+      .swatch-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">
+    <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="5"/>
+      <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+    </svg>
+    <span id="theme-label">Light</span>
+  </button>
+
+  <div class="container">
+    <header>
+      <h1 class="text-display">Saber Design System</h1>
+      <p class="text-body-sm" style="margin-top: var(--space-2);">Version 1.0.0 — Monochrome-first, systematic, built for daily reference.</p>
+    </header>
+
+    <!-- Color Palette -->
+    <section>
+      <h2 class="section-title">Color Palette</h2>
+      <p class="section-desc">Grayscale carries the design. Color is reserved for signal, not decoration.</p>
+
+      <h3 class="text-h4" style="margin-bottom: var(--space-4);">Text Colors</h3>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--text-primary);"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">text-primary</p>
+            <p class="swatch-value" id="text-primary-val">#000000</p>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--text-secondary);"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">text-secondary</p>
+            <p class="swatch-value" id="text-secondary-val">#31302e</p>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--text-tertiary);"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">text-tertiary</p>
+            <p class="swatch-value" id="text-tertiary-val">#a39e98</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-h4" style="margin-bottom: var(--space-4);">Background Colors</h3>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--bg-primary);"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">bg-primary</p>
+            <p class="swatch-value" id="bg-primary-val">#ffffff</p>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--bg-secondary);"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">bg-secondary</p>
+            <p class="swatch-value" id="bg-secondary-val">#f6f5f4</p>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--bg-tertiary);"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">bg-tertiary</p>
+            <p class="swatch-value" id="bg-tertiary-val">#eae9e7</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-h4" style="margin-bottom: var(--space-4);">Accent & Status</h3>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--accent);"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">accent</p>
+            <p class="swatch-value" id="accent-val">#097fe8</p>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--error);"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">error</p>
+            <p class="swatch-value" id="error-val">#f64932</p>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--warning);"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">warning</p>
+            <p class="swatch-value" id="warning-val">#ff6d00</p>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: var(--success);"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">success</p>
+            <p class="swatch-value" id="success-val">#1a8a4a</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Typography Scale -->
+    <section>
+      <h2 class="section-title">Typography</h2>
+      <p class="section-desc">Archivo Black for display impact. Inter for everything else. JetBrains Mono for code.</p>
+
+      <div class="type-item">
+        <div class="type-sample text-display">Display</div>
+        <div class="type-meta">
+          <span>48px / 1.2 / 900</span>
+          <span>Archivo Black</span>
+        </div>
+      </div>
+
+      <div class="type-item">
+        <div class="type-sample text-h1">Heading 1</div>
+        <div class="type-meta">
+          <span>36px / 1.2 / 900</span>
+          <span>Archivo Black</span>
+        </div>
+      </div>
+
+      <div class="type-item">
+        <div class="type-sample text-h2">Heading 2</div>
+        <div class="type-meta">
+          <span>28px / 1.25 / 900</span>
+          <span>Archivo Black</span>
+        </div>
+      </div>
+
+      <div class="type-item">
+        <div class="type-sample text-h3">Heading 3</div>
+        <div class="type-meta">
+          <span>22px / 1.3 / 700</span>
+          <span>Inter</span>
+        </div>
+      </div>
+
+      <div class="type-item">
+        <div class="type-sample text-h4">Heading 4</div>
+        <div class="type-meta">
+          <span>18px / 1.35 / 600</span>
+          <span>Inter</span>
+        </div>
+      </div>
+
+      <div class="type-item">
+        <div class="type-sample text-body">Body — The quick brown fox jumps over the lazy dog. This is the default body text style used for paragraphs and general content.</div>
+        <div class="type-meta">
+          <span>16px / 1.5 / 400</span>
+          <span>Inter</span>
+        </div>
+      </div>
+
+      <div class="type-item">
+        <div class="type-sample text-body-sm">Body Small — Secondary information and supporting text.</div>
+        <div class="type-meta">
+          <span>14px / 1.5 / 400</span>
+          <span>Inter</span>
+        </div>
+      </div>
+
+      <div class="type-item">
+        <div class="type-sample text-label">Label — Form labels and metadata</div>
+        <div class="type-meta">
+          <span>14px / 1.4 / 500</span>
+          <span>Inter</span>
+        </div>
+      </div>
+
+      <div class="type-item">
+        <div class="type-sample text-caption">Caption — Timestamps and helper text</div>
+        <div class="type-meta">
+          <span>12px / 1.3 / 500</span>
+          <span>Inter</span>
+        </div>
+      </div>
+
+      <div class="type-item">
+        <div class="type-sample text-code">code { font-family: 'JetBrains Mono'; }</div>
+        <div class="type-meta">
+          <span>14px / 1.5 / 400</span>
+          <span>JetBrains Mono</span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Spacing -->
+    <section>
+      <h2 class="section-title">Spacing</h2>
+      <p class="section-desc">4px base grid. Every value is a multiple of 4.</p>
+
+      <div class="spacing-grid">
+        <div class="spacing-item">
+          <div class="spacing-visual" style="width: 4px; height: 24px;"></div>
+          <div class="spacing-info"><strong>space-1</strong> 4px — Micro gaps</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-visual" style="width: 8px; height: 24px;"></div>
+          <div class="spacing-info"><strong>space-2</strong> 8px — Tight gaps</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-visual" style="width: 12px; height: 24px;"></div>
+          <div class="spacing-info"><strong>space-3</strong> 12px — Small gaps</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-visual" style="width: 16px; height: 24px;"></div>
+          <div class="spacing-info"><strong>space-4</strong> 16px — Standard</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-visual" style="width: 24px; height: 24px;"></div>
+          <div class="spacing-info"><strong>space-6</strong> 24px — Cards, gutters</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-visual" style="width: 32px; height: 24px;"></div>
+          <div class="spacing-info"><strong>space-8</strong> 32px — Large gaps</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-visual" style="width: 48px; height: 24px;"></div>
+          <div class="spacing-info"><strong>space-12</strong> 48px — Section spacing</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-visual" style="width: 64px; height: 24px;"></div>
+          <div class="spacing-info"><strong>space-16</strong> 64px — Major sections</div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-visual" style="width: 96px; height: 24px;"></div>
+          <div class="spacing-info"><strong>space-24</strong> 96px — Page sections</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Border Radius -->
+    <section>
+      <h2 class="section-title">Border Radius</h2>
+      <p class="section-desc">Consistent corner rounding across the system.</p>
+
+      <div class="radius-grid">
+        <div class="radius-item">
+          <div class="radius-box" style="border-radius: 0;">0</div>
+          <p class="radius-label">none</p>
+          <p class="radius-value">0px</p>
+        </div>
+        <div class="radius-item">
+          <div class="radius-box" style="border-radius: 4px;">4</div>
+          <p class="radius-label">xs</p>
+          <p class="radius-value">4px</p>
+        </div>
+        <div class="radius-item">
+          <div class="radius-box" style="border-radius: 6px;">6</div>
+          <p class="radius-label">sm</p>
+          <p class="radius-value">6px</p>
+        </div>
+        <div class="radius-item">
+          <div class="radius-box" style="border-radius: 8px;">8</div>
+          <p class="radius-label">md</p>
+          <p class="radius-value">8px</p>
+        </div>
+        <div class="radius-item">
+          <div class="radius-box" style="border-radius: 12px;">12</div>
+          <p class="radius-label">lg</p>
+          <p class="radius-value">12px</p>
+        </div>
+        <div class="radius-item">
+          <div class="radius-box" style="border-radius: 16px;">16</div>
+          <p class="radius-label">xl</p>
+          <p class="radius-value">16px</p>
+        </div>
+        <div class="radius-item">
+          <div class="radius-box" style="border-radius: 9999px;">∞</div>
+          <p class="radius-label">full</p>
+          <p class="radius-value">9999px</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Shadows -->
+    <section>
+      <h2 class="section-title">Shadows</h2>
+      <p class="section-desc">Elevation system. Use shadows over borders for depth.</p>
+
+      <div class="shadow-grid">
+        <div class="shadow-box shadow-sm-example">shadow-sm</div>
+        <div class="shadow-box shadow-md-example">shadow-md</div>
+        <div class="shadow-box shadow-lg-example">shadow-lg</div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Buttons -->
+    <section>
+      <h2 class="section-title">Buttons</h2>
+      <p class="section-desc">Three variants with consistent height and spacing.</p>
+
+      <div class="btn-grid" style="margin-bottom: var(--space-6);">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+      </div>
+
+      <h3 class="text-h4" style="margin-bottom: var(--space-4);">Button Sizes</h3>
+      <div class="btn-grid">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Cards -->
+    <section>
+      <h2 class="section-title">Cards</h2>
+      <p class="section-desc">Use shadows over borders for depth.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Default Card</h3>
+          <p>Standard card with subtle shadow. Use for most content containers.</p>
+        </div>
+        <div class="card card-elevated">
+          <h3>Elevated Card</h3>
+          <p>More prominent shadow for featured content or modals.</p>
+        </div>
+        <div class="card card-flat">
+          <h3>Flat Card</h3>
+          <p>No shadow, secondary background. Use for grouped lists.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Inputs -->
+    <section>
+      <h2 class="section-title">Inputs</h2>
+      <p class="section-desc">Form elements with clear focus states.</p>
+
+      <div class="input-grid">
+        <div class="input-group">
+          <label class="input-label">Email address</label>
+          <input type="email" class="input" placeholder="you@example.com">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Password</label>
+          <input type="password" class="input" placeholder="••••••••">
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Status Badges -->
+    <section>
+      <h2 class="section-title">Status Badges</h2>
+      <p class="section-desc">Quick status indicators.</p>
+
+      <div class="badge-grid">
+        <span class="badge badge-default">Default</span>
+        <span class="badge badge-accent">Accent</span>
+        <span class="badge badge-success">Success</span>
+        <span class="badge badge-error">Error</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: var(--space-12) 0;">
+      <p class="text-caption">Saber Design System v1.0.0</p>
+      <p class="text-body-sm" style="margin-top: var(--space-2);">Built for personal reference. Monochrome-first, systematic, content over decoration.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Dark mode toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const label = document.getElementById('theme-label');
+      const isDark = html.getAttribute('data-theme') === 'dark';
+
+      if (isDark) {
+        html.removeAttribute('data-theme');
+        label.textContent = 'Light';
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        label.textContent = 'Dark';
+        localStorage.setItem('theme', 'dark');
+      }
+
+      updateSwatchValues();
+    }
+
+    // Update swatch values for dark mode
+    function updateSwatchValues() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const values = {
+        'text-primary': isDark ? '#ffffffeb' : '#000000',
+        'text-secondary': isDark ? '#ffffff99' : '#31302e',
+        'text-tertiary': isDark ? '#ffffff52' : '#a39e98',
+        'bg-primary': isDark ? '#191919' : '#ffffff',
+        'bg-secondary': isDark ? '#222222' : '#f6f5f4',
+        'bg-tertiary': isDark ? '#2a2a2a' : '#eae9e7',
+        'accent': isDark ? '#4da3f0' : '#097fe8',
+        'error': isDark ? '#f87171' : '#f64932',
+        'warning': isDark ? '#fbbf24' : '#ff6d00',
+        'success': isDark ? '#4ade80' : '#1a8a4a'
+      };
+
+      Object.entries(values).forEach(([key, value]) => {
+        const el = document.getElementById(key + '-val');
+        if (el) el.textContent = value;
+      });
+    }
+
+    // Check for saved theme preference
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.getElementById('theme-label').textContent = 'Dark';
+      updateSwatchValues();
+    }
+
+    // Check system preference
+    if (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.getElementById('theme-label').textContent = 'Dark';
+      updateSwatchValues();
+    }
+  </script>
+</body>
+</html>
